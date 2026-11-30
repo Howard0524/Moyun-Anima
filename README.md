@@ -1,5 +1,35 @@
 # MumuyInk-Anima-v1（水墨古风）
 
+## 下载
+
+**直接下载（推荐，不需要 Git LFS、不需要装任何工具）** —— 点这个链接，把文件放进 `ComfyUI/models/loras/`：
+
+> ### 👉 [MumuyInk-Anima-v1.safetensors（175 MB）](https://github.com/Howard0524/MumuyInk-Anima/releases/download/v1/MumuyInk-Anima-v1.safetensors)
+
+### 用 git 克隆的注意
+
+仓库里的大文件走 Git LFS。**必须先装 Git LFS 再克隆**，否则你拿到的只是一个 134 字节的指针文件，模型加载会直接报错 / 显示下载失败。
+
+```bash
+# 1. 装 Git LFS（只需一次）
+winget install GitHub.GitLFS      # Windows
+brew install git-lfs              # macOS
+sudo apt install git-lfs          # Debian / Ubuntu
+
+# 2. 初始化后再克隆
+git lfs install
+git clone https://github.com/Howard0524/MumuyInk-Anima.git
+
+# 3. 校验大小：必须正好 183605952 字节
+ls -l MumuyInk-Anima-v1.safetensors
+```
+
+下载完文件大小必须是 **183605952 字节（175 MB）**。只有 134 字节就是 LFS 没拉下来，进仓库目录跑 `git lfs pull`。
+
+SHA256 校验：`31029cee15916e3db484f04ef7a76a129c7f60789cf3ea94cb7c79c55d6adece`
+
+---
+
 基于 **Anima-Base v1.0**（CircleStone Labs，DiT 2B）训练的古风水墨画风 LoRA。
 学的是**画风**，不是角色 —— 换任何人物都能套上这套「写实人体 + 水墨笔触 + 低饱和古风」。
 
