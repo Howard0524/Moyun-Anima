@@ -8,8 +8,6 @@
 基于 **Anima-Base v1.0**（CircleStone Labs，DiT 2B）训练的古风水墨画风 LoRA。
 学的是**画风**，不是角色 —— 换任何人物都能套上这套「写实人体 + 水墨笔触 + 低饱和古风」。
 
-> 训练集 258 页本身含裸露页，**默认输出偏成人向，这就是它的用途**。本仓库放的 4 张预览图是 SFW 版，只用来展示画风，不代表模型只能出这些。
-
 ## 下载
 
 | 方式 | 操作 | 说明 |
@@ -95,25 +93,13 @@ front view, looking at viewer,
 (monochrome:1.15), (anime coloring:1.35), ink wash, brush strokes, lineart, cel shading
 ```
 
-### 负向
-
-**A · 正常使用（默认，不压裸露）** —— 训练集里本来就有裸露页，这个 LoRA 就是往这个方向出图的：
+### 负向（压制文字）
 
 ```
-worst quality, low quality, blurry, bad anatomy, bad hands, extra digits, fewer digits,
 watermark, signature, text, (chinese text:1.6), (seal:1.5), (calligraphy:1.4)
 ```
 
-**B · 复现本页预览图（SFW）** —— 下面那 4 张示例是按 SFW 抽的，要一模一样的效果就额外压这一组：
-
-```
-worst quality, low quality, blurry, bad anatomy, bad hands, extra digits, fewer digits,
-watermark, signature, text, (chinese text:1.6), (seal:1.5), (calligraphy:1.4),
-nsfw, nude, naked, nipples, areolae, topless, bottomless,
-exposed breasts, exposed navel
-```
-
-> `nsfw, nude, …` 那一组**只用于让示例图不露**，不是这个 LoRA 的推荐负向。不加它才是正常玩法。
+训练集每页都带页码与印章，不压的话画面里会冒竖排书法。`(seal:1.5)` 压红印，`(calligraphy:1.4)` 压书法落款。
 
 ## 参数边界（实测）
 
@@ -144,7 +130,7 @@ exposed breasts, exposed navel
 1. **文字 / 印章残留比预期顽固** —— 仓库这 4 张预览里 2 张（`01`、`03`）带竖排书法。负向 `(chinese text:1.6)` + `(seal:1.5)` 只能压低频率，画面有大面积留白时最容易漏出来。
 2. 复杂动作（高踢腿、多人）时人体结构不如 SDXL 稳 —— 需要更准的解剖就用 `sdxl_jpmstyle`（同数据 SDXL 版）。
 3. 需要场景锚点（`bamboo forest` / `paper screen` / `ancient china`）才能把古风味道拉满，只写 `couch` 会退回写实照片感。
-4. **默认就往成人向走** —— 训练集 258 页里含裸露页，模型是照着学的。这是设计用途，不是缺陷；本页 4 张预览只是挑了着装完整的做画风展示。要 SFW 出图才用负向 B 那一组。
+4. 训练集含裸露内容，默认倾向成人向构图。
 
 ## 许可
 

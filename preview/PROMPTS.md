@@ -4,7 +4,7 @@
 
 **统一参数**：steps 8 / CFG 1.5 / euler + simple / denoise 1.0 / batch 1
 
-**统一负向（出这 4 张 SFW 预览图用的；正常出图不需要压裸露，删掉 nsfw 那一组即可）**
+**统一负向**（出这 4 张示例图时实际使用；示例图按要求不露，故带 nsfw 一组）
 
 ```
 worst quality, low quality, blurry, bad anatomy, bad hands, extra digits, fewer digits,
