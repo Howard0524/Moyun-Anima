@@ -12,7 +12,8 @@
 | `03_mai_three_fans.png` | 不知火舞 · 三扇交错 | 双手两扇 + 胸前夹一扇，屈膝腾空 |
 | `04_miku_school_books.png` | 雪初音 · 民国校服抱书 | 淡蓝立领盘扣上衣 + 深蓝百褶裙，三书竖抱贴胸，wink |
 | `05_miku_school_books_alt.png` | 雪初音 · 云纹长裙 | 云纹蓝裙 + 白衬裙边，三厚一薄夹两支笔 |
-| `06_ink_sword_bamboo.png` | 水墨竹林握剑 | 基础画风验证图，汉服宽袖、红黑配色 |
+| `06_ink_sword_bamboo.png` | 水墨竹林握剑 | v1 基础画风验证图，汉服宽袖、红黑配色 |
+| `07_moyun_v2_sample.png` | 水墨竹林握剑（v2） | v2 用 `moyun` 触发词的验证图，同 seed 与原 v1 风格一致 |
 
 ## 提示词（节选）
 

@@ -15,9 +15,9 @@
 | 版本 | 文件 | 触发词 | 状态 |
 |---|---|---|---|
 | v1 | `Moyun-Anima-v1.safetensors` | `jpmnotext` | 已发布 |
-| v2 | `Moyun-Anima-v2.safetensors` | `moyun` | 重训中（仅触发词变更，数据与超参不变） |
+| v2 | `Moyun-Anima-v2.safetensors` | `moyun` | 已发布（推荐，触发词不再含人名） |
 
-触发词写死在权重里，换触发词必须重训。v2 是同一份数据、同一套超参，只把 caption 首词从 `jpmnotext` 换成 `moyun` 的复刻，画面表现应与 v1 一致。
+触发词写死在权重里，换触发词必须重训。v2 是同一份数据、同一套超参（rank 32 / alpha 16 / lr 2e-5 / 10 epoch / seed 20261130），只把 caption 首词从 `jpmnotext` 换成 `moyun` 的复刻，训练末轮 avr_loss 0.124，画面表现与 v1 一致。
 
 ## 案例图（全年龄）
 
@@ -30,7 +30,8 @@
 | `03_mai_three_fans.png` | 不知火舞 · 三扇交错，屈膝腾空 |
 | `04_miku_school_books.png` | 雪初音 · 民国校服抱书，wink |
 | `05_miku_school_books_alt.png` | 雪初音 · 云纹长裙，夹笔 |
-| `06_ink_sword_bamboo.png` | 水墨竹林握剑（基础画风） |
+| `06_ink_sword_bamboo.png` | 水墨竹林握剑（v1 基础画风） |
+| `07_moyun_v2_sample.png` | 水墨竹林握剑（v2，`moyun` 触发词验证图） |
 
 完整提示词见 [`showcase/README.md`](showcase/README.md)。
 
@@ -39,6 +40,7 @@
 | 方式 | 操作 | 说明 |
 |---|---|---|
 | **直链（推荐）** | **[⬇ Moyun-Anima-v1.safetensors（175 MB）](https://github.com/Howard0524/MumuyInk-Anima/releases/download/v1/MumuyInk-Anima-v1.safetensors)** | 点开即下，不用装任何工具 |
+| 仓库内 v2 权重 | `Moyun-Anima-v2.safetensors`（175 MB，LFS） | 克隆后直接可用，触发词 `moyun` |
 | git clone | `git clone https://github.com/Howard0524/MumuyInk-Anima.git` | 必须先装 Git LFS，见下 |
 
 下载后放进 `ComfyUI/models/loras/`，文件大小必须是 **183605952 字节（175 MB）**。
