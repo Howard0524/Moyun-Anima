@@ -1,0 +1,12 @@
+Thumbs.db
+.DS_Store
+
+# 本地私藏素材，永不进仓库
+.private/
+compare_others/
+*.zip
+
+# 出图脚本与运行缓存
+__pycache__/
+*.pyc
+output/
