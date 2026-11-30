@@ -61,5 +61,5 @@ fewer digits, watermark, signature, text, (chinese text:1.6), (seal:1.5), (calli
 
 ## 关于画面边缘的题字
 
-这套 LoRA 的训练集是带题跋的古画，即便负向压到 `(chinese text:1.6)`，仍有概率在留白角生成书法与朱印。
+即便负向压到 `(chinese text:1.6)`，仍有概率在画面留白角生成书法与朱印。
 仓库内的图已用像素级擦除（只替换近黑低饱和笔画）或边缘补纸处理过，处理脚本不随包发布。

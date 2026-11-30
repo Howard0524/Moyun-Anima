@@ -15,7 +15,7 @@
 | v1 | `Moyun-Anima-v1.safetensors` | `jpmnotext` | 已发布 |
 | v2 | `Moyun-Anima-v2.safetensors` | `moyun` | 已发布（推荐，触发词不再含人名） |
 
-触发词写死在权重里，换触发词必须重训。v2 是同一份数据、同一套超参（rank 32 / alpha 16 / lr 2e-5 / 10 epoch / seed 20261130），只把 caption 首词从 `jpmnotext` 换成 `moyun` 的复刻，训练末轮 avr_loss 0.124，画面表现与 v1 一致。
+触发词写死在权重里，换触发词必须重训。v2 与 v1 同超参（rank 32 / alpha 16 / lr 2e-5 / 10 epoch / seed 20261130），只改触发词后复刻，训练末轮 avr_loss 0.124，画面表现与 v1 一致。
 
 ## 案例图
 
@@ -69,12 +69,11 @@ GitHub 在国内直连常常只有几十 KB/s，175 MB 要下很久。三选一�
 
 | 项 | 值 |
 |---|---|
-| 文件 | `Moyun-Anima-v1.safetensors` |
+| 文件 | `Moyun-Anima-v1.safetensors` / `Moyun-Anima-v2.safetensors` |
 | 底模 | `anima-base-v1.0.safetensors`（DiT）+ `qwen_3_06b_base`（TE）+ `qwen_image_vae`（VAE） |
 | 触发词 | **`jpmnotext`**（v1）／**`moyun`**（v2） |
 | 网络 | LoRA rank 32 / alpha 16（`networks.lora_anima`） |
-| 训练数据 | 258 页古风彩墨漫画（每页裁边 8%，caption 剔除全部文字类标签） |
-| 训练参数 | lr 2e-5 / AdamW8bit / sigmoid / discrete_flow_shift 1.0 / bf16 / unet-only / 8 epoch |
+| 训练参数 | lr 2e-5 / AdamW8bit / sigmoid / discrete_flow_shift 1.0 / bf16 / unet-only / 10 epoch |
 | 体积 | 175 MB |
 | 显存 | 训练 6 GB / 推理 5 GB |
 
@@ -117,7 +116,7 @@ front view, looking at viewer,
 watermark, signature, text, (chinese text:1.6), (seal:1.5), (calligraphy:1.4)
 ```
 
-训练集每页都带页码与印章，不压的话画面里会冒竖排书法。`(seal:1.5)` 压红印，`(calligraphy:1.4)` 压书法落款。
+画面留白处容易冒竖排书法与红印，不压会盖在人物边上。`(seal:1.5)` 压红印，`(calligraphy:1.4)` 压书法落款。
 
 ## 参数边界（实测）
 
@@ -150,14 +149,14 @@ watermark, signature, text, (chinese text:1.6), (seal:1.5), (calligraphy:1.4)
 
 参数：8 步 / CFG 1.5 / euler + simple，`anima-turbo-lora-v0.2` @1.0 + 本 LoRA @1.0，832×1216（横图为 1216×832）。
 
-> 训练集是带题跋的古画，画面留白角有概率生成书法与朱印。上面的图为处理后的成品（像素级去笔或边缘补纸），原始出图可能带字。
+> 画面留白角有概率生成书法与朱印。上面的图为处理后的成品（像素级去笔或边缘补纸），原始出图可能带字。
 
 ## 已知限制
 
 1. **文字 / 印章残留比预期顽固** —— 仓库这 4 张预览里 2 张（`01`、`03`）带竖排书法。负向 `(chinese text:1.6)` + `(seal:1.5)` 只能压低频率，画面有大面积留白时最容易漏出来。
 2. 复杂动作（高踢腿、多人）时人体结构不如 SDXL 稳 —— 需要更准的解剖就用 `sdxl_jpmstyle`（同数据 SDXL 版）。
 3. 需要场景锚点（`bamboo forest` / `paper screen` / `ancient china`）才能把古风味道拉满，只写 `couch` 会退回写实照片感。
-4. 训练集含裸露内容，默认倾向成人向构图。
+4. 默认倾向成人向构图，非裸露用途请自行加强负向。
 
 ## 许可
 
@@ -172,6 +171,3 @@ watermark, signature, text, (chinese text:1.6), (seal:1.5), (calligraphy:1.4)
 
 底模 Anima 的许可另行适用，两者需同时满足，见 [circlestone-labs/Anima](https://huggingface.co/circlestone-labs/Anima)。
 
-## 训练数据
-
-258 页古风彩墨漫画（已裁边 8%、剔除文字类 caption 标签）。
