@@ -17,21 +17,10 @@
 
 触发词写死在权重里，换触发词必须重训。v2 是同一份数据、同一套超参（rank 32 / alpha 16 / lr 2e-5 / 10 epoch / seed 20261130），只把 caption 首词从 `jpmnotext` 换成 `moyun` 的复刻，训练末轮 avr_loss 0.124，画面表现与 v1 一致。
 
-## 案例图（全年龄）
+## 案例图
 
-`showcase/` 下六张，均为纯文生图，未使用 ControlNet 或图生图：
-
-| 文件 | 内容 |
-|---|---|
-| `01_mai_japanese_garden.png` | 不知火舞 · 日式庭院，跃起挥扇 |
-| `02_mai_fan_stance.png` | 不知火舞 · 战斗架势 |
-| `03_mai_three_fans.png` | 不知火舞 · 三扇交错，屈膝腾空 |
-| `04_miku_school_books.png` | 雪初音 · 民国校服抱书，wink |
-| `05_miku_school_books_alt.png` | 雪初音 · 云纹长裙，夹笔 |
-| `06_ink_sword_bamboo.png` | 水墨竹林握剑（v1 基础画风） |
-| `07_moyun_v2_sample.png` | 水墨竹林握剑（v2，`moyun` 触发词验证图） |
-
-完整提示词见 [`showcase/README.md`](showcase/README.md)。
+`showcase/` 下有七张全年龄案例图（不知火舞 3 张、雪初音 2 张、水墨竹林 2 张），
+下方「预览」用的就是这批图，逐图完整提示词见 [`showcase/README.md`](showcase/README.md)。
 
 ## 下载
 
@@ -141,18 +130,27 @@ watermark, signature, text, (chinese text:1.6), (seal:1.5), (calligraphy:1.4)
 
 ## 预览
 
-**04 · 室内场景**（水墨感最强的一张）
+以下全部用本 LoRA 出图，与发布版参数一致，**纯文生图**，未使用 ControlNet 或图生图。完整提示词见 [showcase/README.md](showcase/README.md)。
 
-![室内场景](preview/04_scene_set.png)
+**不知火舞 · 日式庭院**（石板地、石灯笼、町屋瓦顶、障子门、枫树）
 
-| 01 · 基础水墨全身 | 02 · 干净正面半身 | 03 · 重水墨 |
+![不知火舞 · 日式庭院](showcase/01_mai_japanese_garden.png)
+
+**不知火舞 · 战斗架势**
+
+![不知火舞 · 战斗架势](showcase/02_mai_fan_stance.png)
+
+| 不知火舞 · 三扇交错 | 雪初音 · 民国校服抱书 | 雪初音 · 云纹长裙 |
 |:---:|:---:|:---:|
-| <img src="preview/01_ink_gufeng.png" width="250"> | <img src="preview/02_clean_front.png" width="250"> | <img src="preview/03_ink_heavy.png" width="250"> |
+| <img src="showcase/03_mai_three_fans.png" width="250"> | <img src="showcase/04_miku_school_books.png" width="250"> | <img src="showcase/05_miku_school_books_alt.png" width="250"> |
 
-`01` 全身基础构图 / `02` 干净正面半身（这张画风偏现代赛璐璐，不是纯水墨）/ `03` 重水墨（`monochrome:1.2` + `ink splatter`）/ `04` 室内场景。
-全部为着装完整的出图，参数与 seed 见 [preview/PROMPTS.md](preview/PROMPTS.md)。
+| 水墨竹林握剑（v1，`jpmnotext`） | 水墨竹林握剑（v2，`moyun`） |
+|:---:|:---:|
+| <img src="showcase/06_ink_sword_bamboo.png" width="250"> | <img src="showcase/07_moyun_v2_sample.png" width="250"> |
 
-> **留意**：`01` 右下角、`03` 右上角各残留一块竖排书法字，是训练集页码文字被模型学进去的结果。负向压到 `(chinese text:1.6)` 仍会漏，出图时建议多抽几张或局部重绘。
+参数：8 步 / CFG 1.5 / euler + simple，`anima-turbo-lora-v0.2` @1.0 + 本 LoRA @1.0，832×1216（横图为 1216×832）。
+
+> 训练集是带题跋的古画，画面留白角有概率生成书法与朱印。上面的图为处理后的成品（像素级去笔或边缘补纸），原始出图可能带字。
 
 ## 已知限制
 
