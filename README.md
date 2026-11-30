@@ -1,4 +1,4 @@
-# MumuyInk-Anima-v1（水墨古风）
+# Moyun-Anima（水墨古风）
 
 [![Release](https://img.shields.io/github/v/release/Howard0524/MumuyInk-Anima?color=success&label=release)](https://github.com/Howard0524/MumuyInk-Anima/releases/latest)
 [![License](https://img.shields.io/badge/license-NonCommercial%20%2B%20Attribution-blue)](LICENSE)
@@ -8,11 +8,37 @@
 基于 **Anima-Base v1.0**（CircleStone Labs，DiT 2B）训练的古风水墨画风 LoRA。
 学的是**画风**，不是角色 —— 换任何人物都能套上这套「写实人体 + 水墨笔触 + 低饱和古风」。
 
+> 注：GitHub 仓库名与 v1 Release 的资产文件名仍是旧名 `MumuyInk-Anima`，仓库重命名后需同步替换下方链接。
+
+## 版本与触发词
+
+| 版本 | 文件 | 触发词 | 状态 |
+|---|---|---|---|
+| v1 | `Moyun-Anima-v1.safetensors` | `jpmnotext` | 已发布 |
+| v2 | `Moyun-Anima-v2.safetensors` | `moyun` | 重训中（仅触发词变更，数据与超参不变） |
+
+触发词写死在权重里，换触发词必须重训。v2 是同一份数据、同一套超参，只把 caption 首词从 `jpmnotext` 换成 `moyun` 的复刻，画面表现应与 v1 一致。
+
+## 案例图（全年龄）
+
+`showcase/` 下六张，均为纯文生图，未使用 ControlNet 或图生图：
+
+| 文件 | 内容 |
+|---|---|
+| `01_mai_japanese_garden.png` | 不知火舞 · 日式庭院，跃起挥扇 |
+| `02_mai_fan_stance.png` | 不知火舞 · 战斗架势 |
+| `03_mai_three_fans.png` | 不知火舞 · 三扇交错，屈膝腾空 |
+| `04_miku_school_books.png` | 雪初音 · 民国校服抱书，wink |
+| `05_miku_school_books_alt.png` | 雪初音 · 云纹长裙，夹笔 |
+| `06_ink_sword_bamboo.png` | 水墨竹林握剑（基础画风） |
+
+完整提示词见 [`showcase/README.md`](showcase/README.md)。
+
 ## 下载
 
 | 方式 | 操作 | 说明 |
 |---|---|---|
-| **直链（推荐）** | **[⬇ MumuyInk-Anima-v1.safetensors（175 MB）](https://github.com/Howard0524/MumuyInk-Anima/releases/download/v1/MumuyInk-Anima-v1.safetensors)** | 点开即下，不用装任何工具 |
+| **直链（推荐）** | **[⬇ Moyun-Anima-v1.safetensors（175 MB）](https://github.com/Howard0524/MumuyInk-Anima/releases/download/v1/MumuyInk-Anima-v1.safetensors)** | 点开即下，不用装任何工具 |
 | git clone | `git clone https://github.com/Howard0524/MumuyInk-Anima.git` | 必须先装 Git LFS，见下 |
 
 下载后放进 `ComfyUI/models/loras/`，文件大小必须是 **183605952 字节（175 MB）**。
@@ -32,7 +58,7 @@ git lfs install
 git clone https://github.com/Howard0524/MumuyInk-Anima.git
 
 # 3. 校验：必须正好 183605952 字节
-ls -l MumuyInk-Anima-v1.safetensors
+ls -l Moyun-Anima-v1.safetensors
 ```
 
 只有 134 字节就是 LFS 没拉下来，进仓库目录跑 `git lfs pull`。
@@ -53,9 +79,9 @@ GitHub 在国内直连常常只有几十 KB/s，175 MB 要下很久。三选一�
 
 | 项 | 值 |
 |---|---|
-| 文件 | `MumuyInk-Anima-v1.safetensors` |
+| 文件 | `Moyun-Anima-v1.safetensors` |
 | 底模 | `anima-base-v1.0.safetensors`（DiT）+ `qwen_3_06b_base`（TE）+ `qwen_image_vae`（VAE） |
-| 触发词 | **`jpmnotext`** |
+| 触发词 | **`jpmnotext`**（v1）／**`moyun`**（v2） |
 | 网络 | LoRA rank 32 / alpha 16（`networks.lora_anima`） |
 | 训练数据 | 258 页古风彩墨漫画（每页裁边 8%，caption 剔除全部文字类标签） |
 | 训练参数 | lr 2e-5 / AdamW8bit / sigmoid / discrete_flow_shift 1.0 / bf16 / unet-only / 8 epoch |
@@ -65,7 +91,7 @@ GitHub 在国内直连常常只有几十 KB/s，175 MB 要下很久。三选一�
 ## 用法（ComfyUI）
 
 ```
-UNETLoader(anima-base-v1.0) → LoraLoader(anima-turbo 1.0) → LoraLoader(MumuyInk-Anima-v1 0.9~1.05) → KSampler
+UNETLoader(anima-base-v1.0) → LoraLoader(anima-turbo 1.0) → LoraLoader(Moyun-Anima-v1 0.9~1.05) → KSampler
 CLIPLoader(qwen_3_06b_base, type=stable_diffusion)
 VAELoader(qwen_image_vae)
 ```
@@ -74,10 +100,12 @@ VAELoader(qwen_image_vae)
 
 ## 推荐提示词
 
+> 示例以 v2 的触发词 `moyun` 开头；用 v1 权重时换成 `jpmnotext`，其余不动。
+
 ### 基础（干净、无文字）
 
 ```
-jpmnotext, 1girl, solo, long black hair, hair bun, gold hairpin,
+moyun, 1girl, solo, long black hair, hair bun, gold hairpin,
 hanfu, layered robe, wide sleeves, dark sash, holding sword,
 bamboo forest, mist, ancient china,
 front view, looking at viewer
@@ -86,7 +114,7 @@ front view, looking at viewer
 ### 加重水墨（推荐）
 
 ```
-jpmnotext, 1girl, solo, long black hair, hair bun, gold hairpin,
+moyun, 1girl, solo, long black hair, hair bun, gold hairpin,
 hanfu, layered robe, wide sleeves, sash, holding sword,
 bamboo forest, mist, ancient china,
 front view, looking at viewer,

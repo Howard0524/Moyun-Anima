@@ -18,7 +18,7 @@ exposed breasts, exposed navel, spread legs
 ## 01_ink_gufeng.png — 832×1216 · seed 202611301
 
 ```
-jpmnotext, 1girl, solo, long black hair, hair bun, gold hairpin,
+moyun, 1girl, solo, long black hair, hair bun, gold hairpin,
 hanfu, layered robe, wide sleeves, dark sash, holding sword,
 bamboo forest, mist, ancient china, full body, front view, looking at viewer,
 (monochrome:1.1), (anime coloring:1.3), ink wash, brush strokes, lineart, cel shading
@@ -27,7 +27,7 @@ bamboo forest, mist, ancient china, full body, front view, looking at viewer,
 ## 02_clean_front.png — 832×1216 · seed 202611302
 
 ```
-jpmnotext, 1girl, solo, long black hair, hair bun, hanfu, high collar,
+moyun, 1girl, solo, long black hair, hair bun, hanfu, high collar,
 wide sleeves, indigo silk robe, standing, bamboo forest, soft light, ancient china,
 upper body, front view, looking at viewer, clean lineart, cel shading
 ```
@@ -35,7 +35,7 @@ upper body, front view, looking at viewer, clean lineart, cel shading
 ## 03_ink_heavy.png — 832×1216 · seed 202611303
 
 ```
-jpmnotext, 1girl, solo, long black hair, hair bun, gold hairpin,
+moyun, 1girl, solo, long black hair, hair bun, gold hairpin,
 hanfu, layered robe, wide sleeves, sash, holding sword,
 bamboo forest, mist, ancient china, full body, front view, looking at viewer,
 (monochrome:1.2), (anime coloring:1.35), ink wash, heavy brush strokes,
@@ -45,7 +45,7 @@ ink splatter, lineart, cel shading
 ## 04_scene_set.png — 1216×832 · seed 202611304
 
 ```
-jpmnotext, 1girl, solo, long black hair, hanfu, seated, paper screen,
+moyun, 1girl, solo, long black hair, hanfu, seated, paper screen,
 teacup, low table, bamboo forest, ancient china, wide shot, side view,
 (monochrome:1.1), (anime coloring:1.3), ink wash, brush strokes, lineart, cel shading
 ```
