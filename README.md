@@ -1,14 +1,12 @@
 # Moyun-Anima（水墨古风）
 
-[![Release](https://img.shields.io/github/v/release/Howard0524/MumuyInk-Anima?color=success&label=release)](https://github.com/Howard0524/MumuyInk-Anima/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Howard0524/Moyun-Anima?color=success&label=release)](https://github.com/Howard0524/Moyun-Anima/releases/latest)
 [![License](https://img.shields.io/badge/license-NonCommercial%20%2B%20Attribution-blue)](LICENSE)
 [![Base](https://img.shields.io/badge/base-Anima%20DiT%202B-black)](https://huggingface.co/circlestone-labs/Anima)
-[![Size](https://img.shields.io/badge/weights-175%20MB-informational)](https://github.com/Howard0524/MumuyInk-Anima/releases/download/v1/MumuyInk-Anima-v1.safetensors)
+[![Size](https://img.shields.io/badge/weights-175%20MB-informational)](https://github.com/Howard0524/Moyun-Anima/releases/download/v1/Moyun-Anima-v1.safetensors)
 
 基于 **Anima-Base v1.0**（CircleStone Labs，DiT 2B）训练的古风水墨画风 LoRA。
 学的是**画风**，不是角色 —— 换任何人物都能套上这套「写实人体 + 水墨笔触 + 低饱和古风」。
-
-> 注：GitHub 仓库名与 v1 Release 的资产文件名仍是旧名 `MumuyInk-Anima`，仓库重命名后需同步替换下方链接。
 
 ## 版本与触发词
 
@@ -39,11 +37,12 @@
 
 | 方式 | 操作 | 说明 |
 |---|---|---|
-| **直链（推荐）** | **[⬇ Moyun-Anima-v1.safetensors（175 MB）](https://github.com/Howard0524/MumuyInk-Anima/releases/download/v1/MumuyInk-Anima-v1.safetensors)** | 点开即下，不用装任何工具 |
-| 仓库内 v2 权重 | `Moyun-Anima-v2.safetensors`（175 MB，LFS） | 克隆后直接可用，触发词 `moyun` |
-| git clone | `git clone https://github.com/Howard0524/MumuyInk-Anima.git` | 必须先装 Git LFS，见下 |
+| **直链（推荐）** | **[⬇ Moyun-Anima-v2.safetensors（175 MB）](https://github.com/Howard0524/Moyun-Anima/releases/download/v2/Moyun-Anima-v2.safetensors)** | 当前版本，触发词 `moyun`，点开即下 |
+| v1 直链 | [Moyun-Anima-v1.safetensors（175 MB）](https://github.com/Howard0524/Moyun-Anima/releases/download/v1/Moyun-Anima-v1.safetensors) | 旧版，触发词 `jpmnotext` |
+| 仓库内 v2 权重 | `Moyun-Anima-v2.safetensors`（175 MB，LFS） | 克隆后直接可用 |
+| git clone | `git clone https://github.com/Howard0524/Moyun-Anima.git` | 必须先装 Git LFS，见下 |
 
-下载后放进 `ComfyUI/models/loras/`，文件大小必须是 **183605952 字节（175 MB）**。
+下载后放进 `ComfyUI/models/loras/`。体积核对：v1 为 **183605952 字节**，v2 为 **183605936 字节**，两者都是 175 MB。
 
 ### 用 git clone 的，必须先装 Git LFS
 
@@ -57,7 +56,7 @@ sudo apt install git-lfs          # Debian / Ubuntu
 
 # 2. 初始化后再克隆
 git lfs install
-git clone https://github.com/Howard0524/MumuyInk-Anima.git
+git clone https://github.com/Howard0524/Moyun-Anima.git
 
 # 3. 校验：必须正好 183605952 字节
 ls -l Moyun-Anima-v1.safetensors
@@ -171,7 +170,7 @@ watermark, signature, text, (chinese text:1.6), (seal:1.5), (calligraphy:1.4)
 | ✅ 可以 | 免费下载使用、公开发布生成的图、修改、非商业场景再分发 |
 | ❌ 不可以 | 商用（付费生成服务 / 商业素材库 / 付费整合包）、转售、去掉署名与许可 |
 
-再分发请保留本仓库地址：<https://github.com/Howard0524/MumuyInk-Anima>
+再分发请保留本仓库地址：<https://github.com/Howard0524/Moyun-Anima>
 
 底模 Anima 的许可另行适用，两者需同时满足，见 [circlestone-labs/Anima](https://huggingface.co/circlestone-labs/Anima)。
 
