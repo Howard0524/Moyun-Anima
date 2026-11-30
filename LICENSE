@@ -1,0 +1,84 @@
+MumuyInk-Anima-v1 使用许可（非商业 · 署名）
+MumuyInk-Anima-v1 License (Non-Commercial · Attribution)
+Version 1.0 — 2026-11-30
+
+本许可适用于本仓库内的 LoRA 权重文件 MumuyInk-Anima-v1.safetensors，
+以及随仓库分发的文档与预览图（以下合称「本作品」）。
+This license applies to the LoRA weights MumuyInk-Anima-v1.safetensors
+and the accompanying documentation and preview images (the "Work").
+
+────────────────────────────────────────
+一、允许 / Permitted
+────────────────────────────────────────
+
+1. 免费下载、安装、使用本作品生成图像，包括把生成的图像公开发布。
+   Download, install and use the Work to generate images, including
+   publishing the generated images.
+
+2. 修改、合并本作品，用于个人学习与研究。
+   Modify and merge the Work for personal study and research.
+
+3. 在非商业场景下再分发本作品或其衍生版本。
+   Redistribute the Work or derivatives in non-commercial contexts.
+
+────────────────────────────────────────
+二、条件 / Conditions
+────────────────────────────────────────
+
+1. **署名**：再分发时必须注明原作者与本仓库地址
+   https://github.com/Howard0524/MumuyInk-Anima ，并附上本许可文本。
+   Attribution: redistributions must credit the author, link the repository
+   above, and include this license.
+
+2. **相同方式共享**：对本作品的修改与衍生版本，必须沿用本许可。
+   ShareAlike: modifications and derivatives must carry this same license.
+
+3. **标明改动**：必须说明你做了哪些修改。
+   Indicate changes: state what you changed.
+
+────────────────────────────────────────
+三、禁止 / Prohibited
+────────────────────────────────────────
+
+1. **商业使用**。包括但不限于：付费生成服务、商业素材库、付费模型整合包、
+   以广告或订阅直接变现的产出。
+   Commercial use of any kind, including paid generation services, commercial
+   asset libraries, paid model bundles, and monetised outputs.
+
+2. **转售**本作品或其衍生版本，或将其置于任何付费墙之后。
+   Reselling the Work or derivatives, or placing them behind a paywall.
+
+3. 移除或篡改本许可与署名信息。
+   Removing or altering this license or the attribution.
+
+────────────────────────────────────────
+四、其他 / Miscellaneous
+────────────────────────────────────────
+
+1. 本作品按「现状」提供，不附带任何明示或暗示担保，包括对适用性与
+   非侵权性的担保。
+   The Work is provided "as is", without warranty of any kind.
+
+2. 使用者对使用本作品产生的一切后果自负，包括生成内容的合规性。
+   Users are solely responsible for the consequences of using the Work,
+   including the compliance of generated content.
+
+3. 生成内容的权利与责任归使用者；本许可仅约束本作品本身。
+   Rights and responsibilities for generated output belong to the user;
+   this license governs only the Work itself.
+
+4. 底模 Anima 的许可另行适用，两者需同时满足，见
+   https://huggingface.co/circlestone-labs/Anima
+   The base model license applies in addition to this one.
+
+5. 条款存疑时，以 CC BY-NC 4.0 的解释为准：
+   https://creativecommons.org/licenses/by-nc/4.0/legalcode.zh-hans
+   Where ambiguous, CC BY-NC 4.0 governs the interpretation.
+
+────────────────────────────────────────
+五、终止 / Termination
+────────────────────────────────────────
+
+违反上述任一条款，本许可自动终止，你须立即停止使用并删除全部副本。
+Any breach terminates this license automatically; you must stop using the
+Work and delete all copies immediately.

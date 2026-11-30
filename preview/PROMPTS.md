@@ -1,7 +1,6 @@
 # 预览图参数
 
-出图脚本：`.artifacts/comfy-anima/sfw_preview.py`（本地工具，不随仓库分发）
-工作流：`anima-base-v1.0` + `anima-turbo-lora-v0.2`(1.0) + `anima_jpmnotext`(1.0)
+工作流：`anima-base-v1.0` + `anima-turbo-lora-v0.2`(1.0) + `MumuyInk-Anima-v1`(1.0)
 
 **统一参数**：steps 8 / CFG 1.5 / euler + simple / denoise 1.0 / batch 1
 

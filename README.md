@@ -1,14 +1,25 @@
 # MumuyInk-Anima-v1（水墨古风）
 
+[![Release](https://img.shields.io/github/v/release/Howard0524/MumuyInk-Anima?color=success&label=release)](https://github.com/Howard0524/MumuyInk-Anima/releases/latest)
+[![License](https://img.shields.io/badge/license-NonCommercial%20%2B%20Attribution-blue)](LICENSE)
+[![Base](https://img.shields.io/badge/base-Anima%20DiT%202B-black)](https://huggingface.co/circlestone-labs/Anima)
+[![Size](https://img.shields.io/badge/weights-175%20MB-informational)](https://github.com/Howard0524/MumuyInk-Anima/releases/download/v1/MumuyInk-Anima-v1.safetensors)
+
+基于 **Anima-Base v1.0**（CircleStone Labs，DiT 2B）训练的古风水墨画风 LoRA。
+学的是**画风**，不是角色 —— 换任何人物都能套上这套「写实人体 + 水墨笔触 + 低饱和古风」。
+
 ## 下载
 
-**直接下载（推荐，不需要 Git LFS、不需要装任何工具）** —— 点这个链接，把文件放进 `ComfyUI/models/loras/`：
+| 方式 | 操作 | 说明 |
+|---|---|---|
+| **直链（推荐）** | **[⬇ MumuyInk-Anima-v1.safetensors（175 MB）](https://github.com/Howard0524/MumuyInk-Anima/releases/download/v1/MumuyInk-Anima-v1.safetensors)** | 点开即下，不用装任何工具 |
+| git clone | `git clone https://github.com/Howard0524/MumuyInk-Anima.git` | 必须先装 Git LFS，见下 |
 
-> ### 👉 [MumuyInk-Anima-v1.safetensors（175 MB）](https://github.com/Howard0524/MumuyInk-Anima/releases/download/v1/MumuyInk-Anima-v1.safetensors)
+下载后放进 `ComfyUI/models/loras/`，文件大小必须是 **183605952 字节（175 MB）**。
 
-### 用 git 克隆的注意
+### 用 git clone 的，必须先装 Git LFS
 
-仓库里的大文件走 Git LFS。**必须先装 Git LFS 再克隆**，否则你拿到的只是一个 134 字节的指针文件，模型加载会直接报错 / 显示下载失败。
+仓库里的大文件走 Git LFS。**不装 Git LFS 直接 clone，你拿到的只是一个 134 字节的指针文件**，ComfyUI 加载会报错或显示文件损坏。
 
 ```bash
 # 1. 装 Git LFS（只需一次）
@@ -20,18 +31,23 @@ sudo apt install git-lfs          # Debian / Ubuntu
 git lfs install
 git clone https://github.com/Howard0524/MumuyInk-Anima.git
 
-# 3. 校验大小：必须正好 183605952 字节
+# 3. 校验：必须正好 183605952 字节
 ls -l MumuyInk-Anima-v1.safetensors
 ```
 
-下载完文件大小必须是 **183605952 字节（175 MB）**。只有 134 字节就是 LFS 没拉下来，进仓库目录跑 `git lfs pull`。
+只有 134 字节就是 LFS 没拉下来，进仓库目录跑 `git lfs pull`。
 
-SHA256 校验：`31029cee15916e3db484f04ef7a76a129c7f60789cf3ea94cb7c79c55d6adece`
+SHA256：`31029cee15916e3db484f04ef7a76a129c7f60789cf3ea94cb7c79c55d6adece`
+
+### 下载慢 / 打不开
+
+GitHub 在国内直连常常只有几十 KB/s，175 MB 要下很久。三选一：
+
+- 挂代理后再点直链
+- 给直链加加速前缀，例如 `https://ghproxy.net/` + 上面的 Release 直链
+- 让能下的人下完直接传你，传坏了用上面的 SHA256 校验
 
 ---
-
-基于 **Anima-Base v1.0**（CircleStone Labs，DiT 2B）训练的古风水墨画风 LoRA。
-学的是**画风**，不是角色 —— 换任何人物都能套上这套「写实人体 + 水墨笔触 + 低饱和古风」。
 
 ## 规格
 
@@ -100,23 +116,39 @@ exposed breasts, exposed navel
 
 ## 预览
 
-| | |
-|---|---|
-| ![ink](preview/01_ink_gufeng.png) | ![clean](preview/02_clean_front.png) |
-| ![heavy](preview/03_ink_heavy.png) | ![set](preview/04_scene_set.png) |
+**04 · 室内场景**（水墨感最强的一张）
 
-`01` 基础水墨全身 / `02` 干净正面半身 / `03` 重水墨（`monochrome:1.2` + `ink splatter`）/ `04` 室内场景组。
-全部为着装完整的人物图，参数见上表，seed 见 [preview/PROMPTS.md](preview/PROMPTS.md)。
+![室内场景](preview/04_scene_set.png)
+
+| 01 · 基础水墨全身 | 02 · 干净正面半身 | 03 · 重水墨 |
+|:---:|:---:|:---:|
+| <img src="preview/01_ink_gufeng.png" width="250"> | <img src="preview/02_clean_front.png" width="250"> | <img src="preview/03_ink_heavy.png" width="250"> |
+
+`01` 全身基础构图 / `02` 干净正面半身（这张画风偏现代赛璐璐，不是纯水墨）/ `03` 重水墨（`monochrome:1.2` + `ink splatter`）/ `04` 室内场景。
+全部为着装完整的出图，参数与 seed 见 [preview/PROMPTS.md](preview/PROMPTS.md)。
+
+> **留意**：`01` 右下角、`03` 右上角各残留一块竖排书法字，是训练集页码文字被模型学进去的结果。负向压到 `(chinese text:1.6)` 仍会漏，出图时建议多抽几张或局部重绘。
 
 ## 已知限制
 
-1. **约 10% 概率残留小红印章** —— 训练集每页都有印章，负向加 `(seal:1.5)` 兜底
-2. 复杂动作（高踢腿、多人）时人体结构不如 SDXL 稳 —— 需要更准的解剖就用 `sdxl_jpmstyle`（同数据 SDXL 版）
-3. 需要场景锚点（`bamboo forest` / `paper screen` / `ancient china`）才能把古风味道拉满，只写 `couch` 会退回写实照片感
-4. 训练集含裸露内容，**默认倾向成人向构图**，必须靠负向压制，见上节
+1. **文字 / 印章残留比预期顽固** —— 仓库这 4 张预览里 2 张（`01`、`03`）带竖排书法。负向 `(chinese text:1.6)` + `(seal:1.5)` 只能压低频率，画面有大面积留白时最容易漏出来。
+2. 复杂动作（高踢腿、多人）时人体结构不如 SDXL 稳 —— 需要更准的解剖就用 `sdxl_jpmstyle`（同数据 SDXL 版）。
+3. 需要场景锚点（`bamboo forest` / `paper screen` / `ancient china`）才能把古风味道拉满，只写 `couch` 会退回写实照片感。
+4. 训练集含裸露内容，**默认倾向成人向构图**，必须靠负向压制，见上节。
 
-## 训练数据与许可
+## 许可
 
-- 训练图：258 页古风彩墨漫画（已裁边、去文字标签）
-- 底模许可：见 [circlestone-labs/Anima](https://huggingface.co/circlestone-labs/Anima)
-- 本 LoRA：仅限个人研究与非商业使用；再分发请注明来源与训练参数
+**非商业 + 署名**，全文见 [LICENSE](LICENSE)。
+
+| | |
+|---|---|
+| ✅ 可以 | 免费下载使用、公开发布生成的图、修改、非商业场景再分发 |
+| ❌ 不可以 | 商用（付费生成服务 / 商业素材库 / 付费整合包）、转售、去掉署名与许可 |
+
+再分发请保留本仓库地址：<https://github.com/Howard0524/MumuyInk-Anima>
+
+底模 Anima 的许可另行适用，两者需同时满足，见 [circlestone-labs/Anima](https://huggingface.co/circlestone-labs/Anima)。
+
+## 训练数据
+
+258 页古风彩墨漫画（已裁边 8%、剔除文字类 caption 标签）。
