@@ -10,3 +10,4 @@ compare_others/
 __pycache__/
 *.pyc
 output/
+Moyun-Anima-v3.safetensors
