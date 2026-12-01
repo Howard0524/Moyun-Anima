@@ -13,9 +13,11 @@
 | 版本 | 文件 | 触发词 | 状态 |
 |---|---|---|---|
 | v1 | `Moyun-Anima-v1.safetensors` | `jpmnotext` | 已发布 |
-| v2 | `Moyun-Anima-v2.safetensors` | `moyun` | 已发布（推荐，触发词不再含人名） |
+| v2 | `Moyun-Anima-v2.safetensors` | `moyun` | 已发布 |
+| v3 | `Moyun-Anima-v3.safetensors` | `moyun` | 已发布（推荐，压制网点白点） |
 
-触发词写死在权重里，换触发词必须重训。v2 与 v1 同超参（rank 32 / alpha 16 / lr 2e-5 / 10 epoch / seed 20261130），只改触发词后复刻，训练末轮 avr_loss 0.124，画面表现与 v1 一致。
+触发词写死在权重里，换触发词必须重训。v2 与 v1 同超参（rank 32 / alpha 16 / lr 2e-5 / 10 epoch / seed 20261130），只改触发词后复刻，训练末轮 avr_loss 0.124。
+v3 在 v2 基础上重做了训练图：对每页做高频压制（原图拆低频与高频，重建时高频只保留 40%），压掉漫画网点纸与纸面颗粒 —— 那是背景出规则小白点的来源。超参与 v2 一致，末轮 avr_loss 0.117。**注意**：v3 不解决画面文字问题，书名号和对话框仍可能出现在画面边缘，出图时靠负向压制或后处理。
 
 ## 案例图
 
@@ -26,12 +28,13 @@
 
 | 方式 | 操作 | 说明 |
 |---|---|---|
-| **直链（推荐）** | **[⬇ Moyun-Anima-v2.safetensors（175 MB）](https://github.com/Howard0524/Moyun-Anima/releases/download/v2/Moyun-Anima-v2.safetensors)** | 当前版本，触发词 `moyun`，点开即下 |
+| **直链（推荐）** | **[⬇ Moyun-Anima-v3.safetensors（175 MB）](https://github.com/Howard0524/Moyun-Anima/releases/download/v3/Moyun-Anima-v3.safetensors)** | 当前版本，触发词 `moyun`，压制网点白点 |
+| v2 直链 | [Moyun-Anima-v2.safetensors（175 MB）](https://github.com/Howard0524/Moyun-Anima/releases/download/v2/Moyun-Anima-v2.safetensors) | 触发词 `moyun`，未压网点 |
 | v1 直链 | [Moyun-Anima-v1.safetensors（175 MB）](https://github.com/Howard0524/Moyun-Anima/releases/download/v1/Moyun-Anima-v1.safetensors) | 旧版，触发词 `jpmnotext` |
-| 仓库内 v2 权重 | `Moyun-Anima-v2.safetensors`（175 MB，LFS） | 克隆后直接可用 |
+| v3 权重 | 走 Release 分发（不进 Git 仓库，避免 LFS 大文件阻塞克隆） | 用上方的 v3 直链下载 |
 | git clone | `git clone https://github.com/Howard0524/Moyun-Anima.git` | 必须先装 Git LFS，见下 |
 
-下载后放进 `ComfyUI/models/loras/`。体积核对：v1 为 **183605952 字节**，v2 为 **183605936 字节**，两者都是 175 MB。
+下载后放进 `ComfyUI/models/loras/`。体积核对：v1 为 **183605952 字节**，v2 为 **183605936 字节**，v3 为 **183605944 字节**，均为 175 MB。
 
 ### 用 git clone 的，必须先装 Git LFS
 
@@ -69,7 +72,7 @@ GitHub 在国内直连常常只有几十 KB/s，175 MB 要下很久。三选一�
 
 | 项 | 值 |
 |---|---|
-| 文件 | `Moyun-Anima-v1.safetensors` / `Moyun-Anima-v2.safetensors` |
+| 文件 | `Moyun-Anima-v1/v2/v3.safetensors` |
 | 底模 | `anima-base-v1.0.safetensors`（DiT）+ `qwen_3_06b_base`（TE）+ `qwen_image_vae`（VAE） |
 | 触发词 | **`jpmnotext`**（v1）／**`moyun`**（v2） |
 | 网络 | LoRA rank 32 / alpha 16（`networks.lora_anima`） |
