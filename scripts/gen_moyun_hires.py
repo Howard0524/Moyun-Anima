@@ -31,8 +31,8 @@ NEG_QUALITY = ("worst quality, low quality, lowres, blurry, bad anatomy, bad han
                "fewer digits, 3d, realistic, photo")
 
 # 风格版本：只标识「提示词 + 负向 + 采样策略」，与 LoRA 权重文件无关
-STYLE_VERSION = "v6"
-PRESETS["v6"] = PRESETS["base"]
+STYLE_VERSION = "v5.1"
+PRESETS["v5.1"] = PRESETS["base"]
 
 NEG_TEXT = ("(text:1.6), (chinese text:1.8), (calligraphy:1.7), (seal:1.7), (red seal:1.8), "
             "(stamp:1.7), (signature:1.7), (kanji:1.6), (writing:1.6), (inscription:1.6), "
@@ -117,7 +117,7 @@ def main():
     ap.add_argument("--prompt", required=True)
     ap.add_argument("--neg", default=None)
     ap.add_argument("--neg-extra", default=None)
-    ap.add_argument("--preset", default="v6", choices=list(PRESETS))
+    ap.add_argument("--preset", default="v5.1", choices=list(PRESETS))
     ap.add_argument("--nsfw", action="store_true")
     ap.add_argument("--lora", default="Moyun_Anima_v5.safetensors")
     ap.add_argument("--lora-w", type=float, default=0.85)
