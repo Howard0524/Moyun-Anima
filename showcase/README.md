@@ -16,6 +16,8 @@
 | `07_moyun_v2_sample.png` | 水墨竹林握剑（v2） | v2 用 `moyun` 触发词的验证图，同 seed 与原 v1 风格一致 |
 | `08_moyun_v5_dynamic_modern.png` | 动态 · 现代街道 | v5 画风验证：奔跑俯冲透视、发丝成束、脚步墨点，衣装完整 |
 | `09_moyun_v5_dance_sleeves.png` | 动态 · 古建庭前 | v5 画风验证：旋身舞袖、衣袖翻卷成环、墨线勾轮廓 |
+| `10_v51_dynamic_dance.png` | 动态 · 舞姿（v5.1） | 人物质感层定型后：线稿平涂、裙摆墨染、无渐变高光 |
+| `11_v51_hanfu_bamboo.png` | 汉服 · 竹林（v5.1） | 人物质感层定型后：墨线勾轮廓、灰绿淡彩、大面积留白 |
 
 ## 提示词（节选）
 
@@ -75,6 +77,33 @@ moyun, (detailed face:1.3), (brush strokes:1.45), (lineart:1.3), (ink texture:1.
 (wind:1.3), (dancing:1.3),
 1girl, solo, (hanfu:1.4), (wide sleeves:1.3),
 (ancient chinese architecture:1.25), (garden:1.2), full body
+```
+
+### 10 动态 · 舞姿（v5.1）
+
+```
+moyun, 1girl, (artistic:1.35), (fine art:1.25), (elegant composition:1.3),
+(negative space:1.45), (minimal composition:1.25), (expressive brush strokes:1.45),
+(dry brush:1.3), (ink texture:1.3), (ink and color wash:1.45),
+(limited palette:1.35), (subtle colors:1.3), (elegant pose:1.3),
+(ink outline:1.4), (clean lineart:1.35), (lineart:1.35),
+(flat coloring:1.35), (flat color:1.3), (minimal shading:1.3),
+(two tone shading:1.25), (cel shading:1.2), (comic style:1.2),
+1girl, solo, hanfu, (dynamic pose:1.3), (flowing hair:1.25), dancing, full body
+```
+
+### 11 汉服 · 竹林（v5.1）
+
+```
+moyun, 1girl, (artistic:1.35), (fine art:1.25), (elegant composition:1.3),
+(negative space:1.45), (minimal composition:1.25), (expressive brush strokes:1.45),
+(dry brush:1.3), (ink texture:1.3), (ink and color wash:1.45),
+(limited palette:1.35), (subtle colors:1.3), (elegant pose:1.3),
+(ink outline:1.4), (clean lineart:1.35), (lineart:1.35),
+(flat coloring:1.35), (flat color:1.3), (minimal shading:1.3),
+(two tone shading:1.25), (cel shading:1.2), (comic style:1.2),
+1girl, solo, hanfu, long black hair, hair bun, hair ornament,
+standing, bamboo forest, mist, upper body
 ```
 
 ## 负向（通用，防文字）
