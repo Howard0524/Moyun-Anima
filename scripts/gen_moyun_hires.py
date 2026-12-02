@@ -1,9 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-二次采样（hires fix）出图：
-  第一遍 KSampler(denoise 1.0) -> LatentUpscaleBy -> 第二遍 KSampler(denoise 0.45)
+moyun 二次采样版：832×1216 → LatentUpscaleBy 1.5× → 第二遍 KSampler → 1248×1824
+
+【什么时候用这个脚本】
+默认推荐走 gen_moyun.py 直出（832×1216）。同一 seed 对比实测：直出的笔触更粗、
+墨色更浓、留白更干净；二次采样会把粗笔触填实、给平涂加出渐变、在空白处长杂点。
+
+只在下面两种情况用本脚本：
+  · 需要 1248×1824 及以上的画幅（壁纸、打印）
+  · 服装纹样/发丝密度不够，需要加细节
+
+第二遍 denoise 默认 0.28（不是 0.35）。0.35 削笔触太明显。
+
 用法：
-  python gen_moyun_hires.py --nsfw --preset base --prompt "..." --scale 1.5 --denoise2 0.45
+  python gen_moyun_hires.py --nsfw --prompt "..." --scale 1.5
 """
 import argparse, json, re, shutil, time, urllib.request
 from pathlib import Path
@@ -130,7 +140,11 @@ def main():
     ap.add_argument("--sampler", default="euler")
     ap.add_argument("--scheduler", default="simple")
     ap.add_argument("--scale", type=float, default=1.5)
-    ap.add_argument("--denoise2", type=float, default=0.35)
+    # 二次采样是「要大图时才用」的可选路径，不是默认更好。
+    # 实测：moyun 的风格 = 粗笔触 + 大留白 + 纯色块，denoise 0.35 会把笔触填实、
+    # 平涂加出渐变、留白里长杂点。0.28 只做轻度细化，损失小得多。
+    ap.add_argument("--denoise2", type=float, default=0.28,
+                    help="第二遍 denoise（默认 0.28）。0.35+ 会削笔触；直线画风推荐直接用 gen_moyun.py")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
 
