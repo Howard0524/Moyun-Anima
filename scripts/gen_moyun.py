@@ -46,7 +46,7 @@ PRESETS = {    # ── 基础风格（2026-12-02 定型，默认）────
         ),
         "neg_drop": ["(flat white background:1.3)"],
         "lora_w": 0.85,
-        "note": "v6 基础风格：淡彩写意 / 白纸留白 / 细墨线 / 人物线稿平涂（默认）",
+        "note": "v5.1 基础风格：淡彩写意 / 白纸留白 / 细墨线 / 人物线稿平涂（默认）",
     },
     # ── 白描平涂（00164/00168 那批）────────────────────
     "line": {
@@ -136,10 +136,10 @@ PRESETS = {    # ── 基础风格（2026-12-02 定型，默认）────
 # ── 风格版本（2026-12-02）───────────────────────────────
 # STYLE_VERSION 只标识「提示词 + 负向 + 采样策略」这一层，与 LoRA 权重文件无关。
 # LoRA 仍是 Moyun_Anima_v5.safetensors（要换权重才需要重训）。
-STYLE_VERSION = "v6"
+STYLE_VERSION = "v5.1"
 
-# 显式别名：--preset v6 与 base 完全等价，用版本号跑更清楚
-PRESETS["v6"] = PRESETS["base"]
+# 显式别名：--preset v5.1 与 base 完全等价，用版本号跑更清楚
+PRESETS["v5.1"] = PRESETS["base"]
 
 
 # ── 质量词 ──────────────────────────────────────────────
@@ -264,7 +264,7 @@ def main():
     ap.add_argument("--neg-extra", default=None, help="在最终负向末尾追加词组")
     ap.add_argument("--init-image", default=None, help="底图文件名（ComfyUI/input 下），给了就走图生图")
     ap.add_argument("--denoise", type=float, default=None, help="图生图重绘强度，0.3~0.5 保姿态；不给默认 0.45")
-    ap.add_argument("--preset", default="v6", choices=list(PRESETS), help="风格预设（默认 base）")
+    ap.add_argument("--preset", default="v5.1", choices=list(PRESETS), help="风格预设（默认 base）")
     ap.add_argument("--nsfw", action="store_true", help="去掉裸露屏蔽词，保留去字与质量词")
     ap.add_argument("--sfw", action="store_true", help="全年龄：负向额外压裸露")
     ap.add_argument("--lora", default=LORA, help="自训练 LoRA 文件名")
