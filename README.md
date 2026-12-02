@@ -19,6 +19,8 @@
 
 触发词写死在权重里，换触发词必须重训。
 
+> **注意区分两个版本号**：上表是 **LoRA 权重版本**（换文件、要重训）。另有一个 **风格版本 v6**（见下文），它只是提示词与采样策略的打包，权重仍是 v5，**不需要重训**。
+
 ## v5 更新了什么
 
 ### 与 v3 的差异
@@ -65,6 +67,51 @@ v5 **没有**改训练图，也没有动超参 —— 图沿用 v3 那批压过�
 | 五官 | 精细面部；丹凤眼按需 | `(detailed face:1.3)`；要上挑眼型时加 `(tsurime:1.45)` |
 
 **明确排除**：金碧重彩装饰画（盖掉笔触与留白，那是壁画材质语言）、大片墨池（`wet ink` / `ink bleeding` 造成）、死鱼眼（不压 `half-closed eyes` 就是半睁无神）、题款朱印。
+
+## 风格版本 v6（提示词层，不用重训）
+
+`v6` 不是新的权重文件，而是**提示词 + 负向 + 采样策略**的版本号。权重仍是 `Moyun_Anima_v5.safetensors`，所以**不需要重新训练**——换参数就能拿到。
+
+它解决一个具体问题：**场景是水墨淡彩，人物却滑向厚涂写实**（皮肤带渐变高光、男性肌肉一条条描清）。根因是画风词压不住内容词。
+
+### 四项改动
+
+| # | 改动 | 写法 |
+|---|---|---|
+| 1 | **人物质感层** | 前缀追加 `(ink outline:1.4), (clean lineart:1.35), (lineart:1.35), (flat coloring:1.35), (flat color:1.3), (minimal shading:1.3), (two tone shading:1.25), (cel shading:1.2), (comic style:1.2)` |
+| 2 | **写实压制组** | 负向追加 `(realistic skin:1.5), (3d render:1.45), (photorealistic:1.45), (detailed musculature:1.4), (muscle definition:1.35), (realistic anatomy:1.3), (airbrushed:1.35), (gradient shading:1.35), (glossy skin:1.35), (subsurface scattering:1.3)` |
+| 3 | **画风优先硬限** | 内容词权重 **≤ 1.35**。画风词最低 1.2、中位约 1.32，内容词一旦 ≥1.4 就压过画风主体区间，人物立刻变厚涂 |
+| 4 | **彩色描边压制** | 负向追加 `(colored outline:1.45), (yellow outline:1.5)` |
+
+### v6 完整前缀
+
+```
+moyun, 1girl, (artistic:1.35), (fine art:1.25), (elegant composition:1.3),
+(negative space:1.45), (minimal composition:1.25), (expressive brush strokes:1.45),
+(dry brush:1.3), (ink texture:1.3), (ink and color wash:1.45),
+(limited palette:1.35), (subtle colors:1.3), (elegant pose:1.3),
+(ink outline:1.4), (clean lineart:1.35), (lineart:1.35),
+(flat coloring:1.35), (flat color:1.3), (minimal shading:1.3),
+(two tone shading:1.25), (cel shading:1.2), (comic style:1.2),
+<内容词，全部 1.2–1.35>, <姿态词>, upper body | full body
+```
+
+### 强调元素时不加权重
+
+要突出某个元素（服装、道具、体位）时，**用同义词叠加，不加权重**：
+
+```
+(anal plug:1.3), (jewel anal plug:1.3), (butt plug:1.3)   ← 对
+(anal plug:1.75)                                          ← 错，会把人物拉成厚涂
+```
+
+### 二次采样
+
+第一遍 832×1216 / steps 8 / denoise 1.0 → `LatentUpscaleBy` 1.5× → 第二遍 **denoise 0.35**。
+
+0.45 会把人物重新采成厚涂，0.35 才守得住线稿平涂。
+
+完整说明见 [STYLE-v6.md](STYLE-v6.md)。
 
 ## 下载
 
