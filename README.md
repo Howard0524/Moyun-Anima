@@ -3,7 +3,7 @@
 [![Release](https://img.shields.io/github/v/release/Howard0524/Moyun-Anima?color=success&label=release)](https://github.com/Howard0524/Moyun-Anima/releases/latest)
 [![License](https://img.shields.io/badge/license-NonCommercial%20%2B%20Attribution-blue)](LICENSE)
 [![Base](https://img.shields.io/badge/base-Anima%20DiT%202B-black)](https://huggingface.co/circlestone-labs/Anima)
-[![Size](https://img.shields.io/badge/weights-175%20MB-informational)](https://github.com/Howard0524/Moyun-Anima/releases/download/v5/Moyun_Anima_v5.safetensors)
+[![Size](https://img.shields.io/badge/weights-175%20MB-informational)](https://github.com/Howard0524/Moyun-Anima/releases/download/v5.1/Moyun_Anima_v5.1.safetensors)
 
 基于 **Anima-Base v1.0**（CircleStone Labs，DiT 2B）训练的水墨画风 LoRA。
 学的是**画风**，不是角色 —— 换任何人物、任何题材都能套上这套「墨线 + 墨染 + 矿物色点彩 + 大面积留白」。
@@ -63,6 +63,54 @@
 | 题字 / 朱印 | 随机四张里三张 | 负向压到 1.7–1.8 仍漏，古风竖构图留白大时最明显。靠后处理擦除或裁边 |
 | 手部畸形 | 四张里一张（高举手势） | 训练集手部样本少。避开高举手势可降低概率，根治要靠数据 |
 
+## 下载
+
+| 方式 | 操作 | 说明 |
+|---|---|---|
+| **直链（推荐）** | **[⬇ Moyun_Anima_v5.1.safetensors（175 MB）](https://github.com/Howard0524/Moyun-Anima/releases/download/v5.1/Moyun_Anima_v5.1.safetensors)** | 当前版本，风格定型 |
+| v5 直链 | [Moyun_Anima_v5.safetensors（175 MB）](https://github.com/Howard0524/Moyun-Anima/releases/download/v5.1/Moyun_Anima_v5.1.safetensors) | 与 v5.1 同权重，旧版本号 |
+| v3 直链 | [Moyun-Anima-v3.safetensors（175 MB）](https://github.com/Howard0524/Moyun-Anima/releases/download/v3/Moyun-Anima-v3.safetensors) | 画风浓度基准 |
+| v2 直链 | [Moyun-Anima-v2.safetensors（175 MB）](https://github.com/Howard0524/Moyun-Anima/releases/download/v2/Moyun-Anima-v2.safetensors) | 未压网点 |
+| v1 直链 | [Moyun-Anima-v1.safetensors（175 MB）](https://github.com/Howard0524/Moyun-Anima/releases/download/v1/Moyun-Anima-v1.safetensors) | 旧版，触发词 `jpmnotext` |
+| git clone | `git clone https://github.com/Howard0524/Moyun-Anima.git` | v1/v2 在仓库内（LFS），v3/v5/v5.1 只走 Release |
+
+下载后放进 `ComfyUI/models/loras/`。
+
+**体积与校验**
+
+| 版本 | 字节数 | SHA256 |
+|---|---|---|
+| **v5.1** | **183605944** | `ca25dbb787fe12531e2ef5b93fbfc6effb6067fe3c1d4d74dca3a575397d1ac9` |
+| v5 | 183605944 | 同上（v5.1 与 v5 字节完全一致） |
+| v3 | 183605944 | 见 v3 Release 页 |
+| v2 | 183605936 | `f71417ece8d27765…` |
+| v1 | 183605952 | `31029cee15916e3d…` |
+
+### 用 git clone 的，必须先装 Git LFS
+
+仓库里 v1/v2 走 Git LFS。**不装 Git LFS 直接 clone，拿到的只是 134 字节的指针文件**，ComfyUI 加载会报错。
+
+```bash
+winget install GitHub.GitLFS      # Windows
+brew install git-lfs              # macOS
+sudo apt install git-lfs          # Debian / Ubuntu
+
+git lfs install
+git clone https://github.com/Howard0524/Moyun-Anima.git
+```
+
+只有 134 字节就是没拉下来，进仓库目录跑 `git lfs pull`。v3/v5/v5.1 不在仓库内，从 Release 页直接下。
+
+### 下载慢 / 打不开
+
+GitHub 国内直连常常只有几十 KB/s，175 MB 要下很久。三选一：
+
+- 挂代理后再点直链
+- 给直链加加速前缀，例如 `https://ghproxy.net/` + 上面的 Release 直链
+- 让能下的人下完直接传你，传坏了用上面的 SHA256 校验
+
+---
+
 ## 基础风格骨架（v5.1 定型）
 
 没有特殊要求时一律用这一套。前半段管画风与场景，后半段管人物质感，缺一段就会脱节。
@@ -110,6 +158,89 @@ moyun, 1girl, (ink and color wash:1.45), (brush strokes:1.45), (flat coloring:1.
 | 题款 / 朱印 / 招牌字 | 训练集遗留，负向组 + 后处理双重处理 |
 | 人物白边 | LoRA 权重 > 0.9 且无白边负向时出现 |
 | 细节词堆过量 | `intricate details:1.4` + `gold filigree` + `patterned silk` 齐上会崩成多脸拼贴 |
+
+## 规格
+
+| 项 | 值 |
+|---|---|
+| 文件 | `Moyun_Anima_v5.1.safetensors` |
+| 底模 | `anima-base-v1.0.safetensors`（DiT）+ `qwen_3_06b_base`（TE）+ `qwen_image_vae`（VAE） |
+| 触发词 | **`moyun`** |
+| 网络 | LoRA rank **32** / alpha **16**（`networks.lora_anima`） |
+| 张量数 | 840（覆盖 28 个 block 的 self/cross attn 的 q/k/v/out + mlp layer1/2） |
+| 训练参数 | lr 2e-5 / AdamW8bit / sigmoid / discrete_flow_shift 1.0 / bf16 / unet-only / 10 epoch / seed 20261130 |
+| 训练图 | 261 页（每页高频压制，保留 40%） |
+| 体积 | 175 MB（183605944 字节） |
+| 架构 | `anima-preview/lora`，键名 `lora_unet_blocks_*` —— **只认 Anima 基座**，挂 SDXL 会全键 not-loaded |
+
+## 用法（ComfyUI）
+
+```
+UNETLoader(anima-base-v1.0) → LoraLoader(anima-turbo 1.0) → LoraLoader(Moyun_Anima_v5.1 0.85)
+CLIPLoader(qwen_3_06b_base, type=stable_diffusion) → KSampler
+VAELoader(qwen_image_vae)
+```
+
+**采样参数**：8 步 / CFG 1.5 / euler + simple（配 Anima Turbo LoRA）。
+**LoRA 权重**：默认 **0.85**；到 0.9 画风更浓，但人物轮廓白边会明显一些。
+
+### 二次采样
+
+第一遍 832×1216 / denoise 1.0，放大 1.5× 后第二遍 **denoise 0.35**。不要用 0.45 —— 会把人物重新采成厚涂。
+
+## 推荐提示词
+
+### 基础（默认，照抄骨架）
+
+骨架见上一节，内容词自己往后接，例如：
+
+```
+...（画风骨架）...
+1girl, solo, hanfu, long black hair, hair bun, hair ornament,
+standing, bamboo forest, mist, upper body
+```
+
+### 现代题材
+
+```
+...（画风骨架）...
+1girl, solo, (white shirt:1.3), (pleated skirt:1.25),
+standing, simple background, upper body
+```
+
+### 动态姿态
+
+```
+...（画风骨架）...
+1girl, solo, hanfu, (dynamic pose:1.3), (flowing hair:1.25), dancing, full body
+```
+
+### 负向（建议全带上）
+
+```
+worst quality, low quality, lowres, blurry, bad anatomy, bad hands, extra digits,
+fewer digits, 3d, realistic, photo,
+(text:1.6), (chinese text:1.8), (calligraphy:1.7), (seal:1.7), (red seal:1.8),
+(stamp:1.7), (signature:1.7), (kanji:1.6), (writing:1.6), (inscription:1.6),
+(lettering:1.6), (vertical text:1.6), (brush writing:1.6), (watermark:1.6), (logo:1.5), scroll,
+(screentone:1.6), (halftone:1.6), (dot pattern:1.5), (polka dot:1.4), speckle, stipple,
+(paper grain:1.3), (dithering:1.4),
+(ink splatter:1.5), (ink stain:1.5), (ink blot:1.4), black fluid, black liquid,
+(speech bubble:1.6), (dialogue box:1.6), (comic panel:1.6), (panel border:1.6),
+(frame border:1.5), (gutter:1.5),
+(white outline:1.7), (white rim:1.6), (white stroke:1.6), (sticker border:1.5),
+(white halo:1.5), (outline:1.3),
+(signboard text:1.5), (shop sign text:1.5),
+(multiple views:1.5), (split screen:1.45), (collage:1.45), (repeated face:1.45),
+(multiple girls:1.3), (picture frame:1.4),
+(half-closed eyes:1.4), (dead eyes:1.45), (blank stare:1.35), (empty eyes:1.35), (tareme:1.3),
+(realistic skin:1.5), (3d render:1.45), (photorealistic:1.45), (detailed musculature:1.4),
+(muscle definition:1.35), (realistic anatomy:1.3), (airbrushed:1.35), (gradient shading:1.35),
+(glossy skin:1.35), (subsurface scattering:1.3)
+```
+
+六组：文字组、画质缺陷组（网点／黑墨／漫画页／白边／招牌字）、防拼贴组、死鱼眼组、**人物质感组**。
+**留白是这套画风的主角，所以负向里不能有 `flat white background`** —— 那个词会把纸底压成灰底。
 
 ## 参数边界（实测）
 
